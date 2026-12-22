@@ -578,7 +578,7 @@
             </div>
 
             <!-- Dynamic Reviews Grid (Loaded from Supabase / Local Fallback) -->
-            <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10"></div>
+            <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10"></div>
 
             <!-- Submit Your Review Form -->
             <div class="glass-card rounded-3xl p-6 sm:p-8 max-w-3xl mx-auto border border-cyan-400/20">
@@ -590,7 +590,7 @@
                 <form id="review-form" class="space-y-4">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <input id="rev-name" type="text" required placeholder="Your Name" class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition">
-                        <input id="rev-role" type="text" placeholder="Role / Channel (e.g. YouTuber)" class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition">
+                        <input id="rev-photo" type="url" placeholder="Profile Photo URL (optional)" class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition">
                     </div>
 
                     <!-- Interactive Star Rating Picker -->
@@ -1327,19 +1327,36 @@
         const sb = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
         const defaultReviews = [
-            { name: 'Rahul Das', role: 'Content Creator · 120K+', rating: 5, comment: 'Arnab completely transformed my Instagram Reels. The pacing, sound design, and color grading doubled my average views within a month!' },
-            { name: 'Soham Mukherjee', role: 'YouTuber & Filmmaker', rating: 5, comment: 'Super fast delivery and amazing attention to detail. My YouTube documentary retention shot up after Arnabclips handled the edit.' },
-            { name: 'Priya Sen', role: 'Music Artist & Brand Manager', rating: 5, comment: 'Very professional to work with. His DaVinci Resolve color grading gave our music video a true cinematic look. Highly recommended!' }
+            { name: 'Rahul Das', profile_photo: '', rating: 5, comment: 'Arnab completely transformed my Instagram Reels. The pacing, sound design, and color grading doubled my average views within a month!' },
+            { name: 'Soham Mukherjee', profile_photo: '', rating: 5, comment: 'Super fast delivery and amazing attention to detail. My YouTube documentary retention shot up after Arnabclips handled the edit.' },
+            { name: 'Ankit Roy', profile_photo: '', rating: 5, comment: 'Smooth speed ramps, clean captions, and great beat sync—Arnabclips always delivers on time.' },
+            { name: 'Debashis Paul', profile_photo: '', rating: 5, comment: 'The color grading and sound transitions made my travel video look way more cinematic and engaging.' }
         ];
+
+        function isBlockedReview(r) {
+            const c = (r.comment || '').toLowerCase();
+            const n = (r.name || '').trim().toLowerCase();
+            return c.includes('arnab drag a live i edits') || (n === 'me' && c.includes('live i edits'));
+        }
+
+        function getPhotoUrl(r) {
+            return r.profile_photo || r.avatar_url || r.photo_url || r.photo || '';
+        }
 
         function renderReviews(list) {
             const grid = document.getElementById('reviews-grid');
             if (!grid) return;
-            grid.innerHTML = list.map(r => {
+            const cleanList = (list || []).filter(r => !isBlockedReview(r));
+            const displayList = cleanList.length ? cleanList : defaultReviews;
+            grid.innerHTML = displayList.map(r => {
                 const initials = (r.name || 'C').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+                const photo = getPhotoUrl(r);
                 const stars = Array.from({ length: 5 }, (_, i) =>
                     `<i class="${i < r.rating ? 'fa-solid' : 'fa-regular'} fa-star"></i>`
                 ).join('');
+                const avatarHtml = photo
+                    ? `<img src="${photo}" alt="${r.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-10 h-10 rounded-full object-cover border border-cyan-400/40 shrink-0"><div style="display:none" class="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400 to-violet-500 items-center justify-center font-bold text-xs text-white shrink-0">${initials}</div>`
+                    : `<div class="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400 to-violet-500 flex items-center justify-center font-bold text-xs text-white shrink-0">${initials}</div>`;
                 return `
                     <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
                         <div>
@@ -1347,10 +1364,10 @@
                             <p class="text-slate-200 text-sm leading-relaxed mb-6">"${r.comment}"</p>
                         </div>
                         <div class="flex items-center gap-3 pt-4 border-t border-white/10">
-                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400 to-violet-500 flex items-center justify-center font-bold text-xs text-white">${initials}</div>
+                            ${avatarHtml}
                             <div>
                                 <div class="text-sm font-semibold text-white">${r.name}</div>
-                                <div class="text-xs text-slate-400">${r.role || 'Verified Client'}</div>
+                                <div class="text-xs text-slate-400">Verified Client</div>
                             </div>
                         </div>
                     </div>`;
@@ -1362,12 +1379,14 @@
             if (sb) {
                 const { data, error } = await sb.from('reviews').select('*').order('created_at', { ascending: false }).limit(9);
                 if (!error && data && data.length > 0) {
-                    renderReviews(data);
+                    const filtered = data.filter(r => !isBlockedReview(r));
+                    renderReviews(filtered.length ? filtered : defaultReviews);
                     return;
                 }
             }
             const saved = JSON.parse(localStorage.getItem('arnabclips_reviews') || 'null');
-            renderReviews(saved && saved.length ? saved : defaultReviews);
+            const filteredSaved = Array.isArray(saved) ? saved.filter(r => !isBlockedReview(r)) : [];
+            renderReviews(filteredSaved.length ? filteredSaved : defaultReviews);
         }
 
         let selectedRating = 5;
@@ -1383,15 +1402,21 @@
 
         document.getElementById('review-form').addEventListener('submit', async e => {
             e.preventDefault();
+            const photoVal = document.getElementById('rev-photo').value.trim();
             const newRev = {
                 name: document.getElementById('rev-name').value.trim(),
-                role: document.getElementById('rev-role').value.trim() || 'Verified Client',
+                profile_photo: photoVal,
                 rating: selectedRating,
                 comment: document.getElementById('rev-comment').value.trim()
             };
 
             if (sb) {
-                const { error } = await sb.from('reviews').insert([newRev]);
+                const payload = photoVal ? { ...newRev } : {
+                    name: newRev.name,
+                    rating: newRev.rating,
+                    comment: newRev.comment
+                };
+                const { error } = await sb.from('reviews').insert([payload]);
                 if (error) {
                     showToast('Could not save to Supabase: ' + error.message);
                     return;
@@ -1399,7 +1424,7 @@
                 showToast('Thanks! Your review is live on Supabase.');
                 await loadReviews();
             } else {
-                const existing = JSON.parse(localStorage.getItem('arnabclips_reviews') || 'null') || [...defaultReviews];
+                const existing = (JSON.parse(localStorage.getItem('arnabclips_reviews') || 'null') || [...defaultReviews]).filter(r => !isBlockedReview(r));
                 existing.unshift(newRev);
                 localStorage.setItem('arnabclips_reviews', JSON.stringify(existing));
                 renderReviews(existing);
