@@ -352,7 +352,45 @@
         </div>
       </div>
     </section>
+<section class="section" id="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">CLIENT FEEDBACK / 06</div>
+      <h2>What People <span class="gold">Say.</span></h2>
+      <p>Real feedback from people I've worked with.</p>
+    </div>
 
+    <div id="reviewSummary">
+      Average Rating: <strong id="averageRating">0.0</strong> / 5
+      (<span id="reviewCount">0</span> reviews)
+    </div>
+
+    <div id="reviewList"></div>
+
+    <div class="contact-panel glass">
+      <h3>Leave a Review</h3>
+
+      <form id="reviewForm">
+        <input id="reviewName" placeholder="Your name" required>
+        <input id="reviewEmail" type="email" placeholder="Your email" required>
+        <input id="reviewPhoto" type="url" placeholder="Profile photo URL (optional)">
+
+        <p>Your Rating</p>
+        <div id="starPicker">
+          <button type="button" data-star="1">★</button>
+          <button type="button" data-star="2">★</button>
+          <button type="button" data-star="3">★</button>
+          <button type="button" data-star="4">★</button>
+          <button type="button" data-star="5">★</button>
+        </div>
+
+        <textarea id="reviewComment" placeholder="Write your review..." required></textarea>
+        <button class="btn btn-primary" type="submit">Submit Review</button>
+        <p id="reviewStatus"></p>
+      </form>
+    </div>
+  </div>
+</section>
     <section class="section contact" id="contact">
       <div class="wrap">
         <div class="contact-panel glass reveal">
