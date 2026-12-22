@@ -1,209 +1,114 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090909">
-  <meta name="description" content="Arnab Clips — video editing for YouTube videos, Instagram Reels and Shorts. Cinematic storytelling, clean pacing and thoughtful visual details.">
-  <meta name="keywords" content="Arnab Clips, Arnab Mondal, video editor, YouTube video editing, Instagram Reels editor, Shorts editor">
-  <meta name="author" content="Arnab Mondal">
-  <meta property="og:title" content="ARNAB CLIPS — Visuals That Speak">
-  <meta property="og:description" content="Video editing for YouTube, Reels and Shorts.">
-  <meta property="og:type" content="website">
-  <title>ARNAB CLIPS — Visuals That Speak</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arnab Clips — Video Editor</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="nav-shell">
-    <nav class="nav glass" aria-label="Main navigation">
-      <a class="brand" href="#home" aria-label="Arnab Clips home">
-        <span class="brand-mark">AC</span>
-        <span>ARNAB CLIPS<small>EDIT WITH INTENT</small></span>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge">AC</span>
+        <span class="brand-text">
+          <strong>ARNAB CLIPS</strong>
+          <small>EDIT WITH INTENT</small>
+        </span>
       </a>
-      <div class="nav-links glass" id="navLinks">
-        <a href="#home">Home</a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-expanded="false"
+        aria-controls="navMenu"
+        aria-label="Toggle navigation menu"
+      >
+        ☰
+      </button>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Primary navigation">
         <a href="#work">Work</a>
         <a href="#services">Services</a>
         <a href="#about">About</a>
-        <a href="#process">Process</a>
-        <a href="#reviews">Reviews</a>
-        <a class="nav-cta" href="#contact">Let's Talk ↗</a>
-      </div>
-      <button class="menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-controls="navLinks" aria-expanded="false">
-        <span></span><span></span>
-      </button>
-    </nav>
-  </div>
+        <a href="#contact" class="nav-cta">Let's Talk</a>
+      </nav>
+    </div>
+  </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="wrap hero-grid">
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="availability"><i class="dot"></i> AVAILABLE FOR EDITING PROJECTS</div>
-          <div class="eyebrow" style="margin-top:27px">HELLO, I'M ARNAB MONDAL</div>
-          <h1 class="hero-heading"><span>Crafting</span><span class="gold">Stories.</span><span class="outline">Frame by Frame.</span></h1>
-          <p class="hero-sub">Video editor focused on turning raw footage into engaging YouTube videos, Instagram Reels and Shorts. Thoughtful cuts. Clear stories. Visual impact.</p>
+          <p class="status">AVAILABLE FOR EDITING PROJECTS</p>
+          <h1>Crafting <span>Stories.</span></h1>
+          <p class="lead">
+            Video editor focused on turning raw footage into engaging YouTube videos,
+            Instagram Reels and Shorts.
+          </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#work">View My Work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="btn btn-secondary" href="#contact">Contact Me <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-          </div>
-          <div class="hero-meta">
-            <div><strong>YOUTUBE</strong>Long-form edits</div>
-            <div><strong>REELS</strong>Vertical stories</div>
-            <div><strong>SHORTS</strong>Quick impact</div>
+            <a href="#work" class="btn btn-primary">View My Work →</a>
+            <a href="#contact" class="btn btn-secondary">Contact Me</a>
           </div>
         </div>
-        <div class="portrait-stage">
-          <div class="portrait-glow"></div>
-          <div class="orbit"></div>
-          <div class="portrait-frame glass">
-            <img src="assets/arnab-profile.jpg" alt="Portrait of Arnab Mondal" fetchpriority="high">
-            <div class="portrait-caption"><i class="dot"></i> ARNAB MONDAL · VIDEO EDITOR</div>
-          </div>
-          <div class="vertical-note">STORY · RHYTHM · IMPACT</div>
-        </div>
-      </div>
-      <div class="scroll-cue">Scroll to explore</div>
-    </section>
 
-    <section class="section work-section" id="work">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div><div class="eyebrow">SELECTED WORK / 01</div><h2>Made to <span class="gold">move.</span></h2></div>
-          <p>A curated place for your strongest edits. Add your real video samples here as you complete them.</p>
-        </div>
-        <div class="work-grid">
-          <article class="work-card reveal"><div class="work-art"><span class="work-num">PROJECT SLOT / 01</span><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="work-info"><h3>YouTube Video Edit</h3><p>Add a real long-form edit and a short description of the brief.</p><span class="work-tag">YouTube · Long-form</span></div></article>
-          <article class="work-card reveal"><div class="work-art"><span class="work-num">PROJECT SLOT / 02</span><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="work-info"><h3>Instagram Reel</h3><p>Add a published Reel or a video sample you have permission to share.</p><span class="work-tag">Instagram · Vertical</span></div></article>
-          <article class="work-card reveal"><div class="work-art"><span class="work-num">PROJECT SLOT / 03</span><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="work-info"><h3>YouTube Short</h3><p>Add a real Shorts edit that demonstrates your editing approach.</p><span class="work-tag">Shorts · Vertical</span></div></article>
-        </div>
-        <div class="portfolio-note reveal"><strong class="gold">Portfolio setup:</strong> These are sample slots, not claimed client work. Replace them with your own real video links, thumbnails and project notes before publishing.</div>
-      </div>
-    </section>
-
-    <section class="section services" id="services">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div><div class="eyebrow">WHAT I DO / 02</div><h2>Editing with <span class="gold">purpose.</span></h2></div>
-          <p>From the first cut to the final export, the goal is clear communication and a polished viewing experience.</p>
-        </div>
-        <div class="service-grid">
-          <article class="service-card glass reveal"><span class="service-index">01 / YT</span><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></div><h3>YouTube Video Editing</h3><p>Clean cuts, pacing, music, sound polish, titles and visual flow for long-form videos.</p></article>
-          <article class="service-card glass reveal"><span class="service-index">02 / REEL</span><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></div><h3>Instagram Reels</h3><p>Vertical edits with purposeful pacing, captions and a strong opening to hold attention.</p></article>
-          <article class="service-card glass reveal"><span class="service-index">03 / SHORT</span><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h10M4 17h13"/><path d="m17 10 3 2-3 2"/></svg></div><h3>YouTube Shorts</h3><p>Fast, focused short-form edits designed to make one idea easy to watch and remember.</p></article>
+        <div class="hero-card">
+          <p class="card-label">PORTRAIT / SHOWREEL</p>
+          <h2>Arnab Mondal</h2>
+          <p>Clean cuts, pacing, sound design, and short-form retention edits.</p>
         </div>
       </div>
     </section>
 
-    <section class="section" id="about">
-      <div class="wrap about-grid">
-        <div class="about-profile-card glass reveal">
-          <div class="about-photo"><img src="assets/arnab-profile.jpg" alt="Arnab Mondal"></div>
-          <div class="about-photo-caption"><span class="dot"></span> ARNAB MONDAL <small>VIDEO EDITOR</small></div>
-        </div>
-        <div class="about-copy reveal">
-          <div class="eyebrow">A LITTLE ABOUT ME / 03</div>
-          <h2>Hi, I'm Arnab.<br><span class="gold">I edit with intention.</span></h2>
-          <p>I'm Arnab Mondal — the person behind Arnab Clips. I create edits for YouTube videos, Instagram Reels and Shorts, bringing together clean pacing, music and visual storytelling.</p>
-          <p>I'm at the beginning of my editing journey, with less than six months of experience. I'm focused on learning, improving my craft and building strong work through each project.</p>
-          <div class="about-facts">
-            <span class="fact">Based in India</span>
-            <span class="fact">Less than 6 months' experience</span>
-            <span class="fact">Creator & brand projects</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section process" id="process">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div><div class="eyebrow">HOW I WORK / 04</div><h2>From brief to <span class="gold">final cut.</span></h2></div>
-          <p>A simple, collaborative workflow keeps the project organised from the first conversation to delivery.</p>
-        </div>
-        <div class="process-list reveal">
-          <article class="step"><span class="step-num">STEP 01</span><h3>Understand</h3><p>Discuss the goal, audience, style, references and deliverables.</p></article>
-          <article class="step"><span class="step-num">STEP 02</span><h3>Build the edit</h3><p>Organise footage and shape the first cut around the story.</p></article>
-          <article class="step"><span class="step-num">STEP 03</span><h3>Refine</h3><p>Review feedback and polish timing, sound, captions and details.</p></article>
-          <article class="step"><span class="step-num">STEP 04</span><h3>Deliver</h3><p>Export the agreed format and share the final files.</p></article>
+    <section id="work" class="section">
+      <div class="container">
+        <h2>Selected Work</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>YouTube Video Edit</h3>
+            <p>Long-form storytelling, pacing, and clean visual polish.</p>
+          </article>
+          <article class="card">
+            <h3>Instagram Reel</h3>
+            <p>Fast hooks, captions, and vertical pacing for retention.</p>
+          </article>
+          <article class="card">
+            <h3>YouTube Short</h3>
+            <p>Crisp cuts and punchy visual highlights.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="section reviews-section" id="reviews">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div>
-            <div class="eyebrow">CLIENT FEEDBACK / 05</div>
-            <h2>What People <span class="gold">Say.</span></h2>
-          </div>
-          <p>Feedback from creators and people I've worked with.</p>
-        </div>
-
-        <div class="review-summary glass reveal" id="reviewSummary">
-          Average Rating: <strong id="averageRating">0.0</strong> / 5
-          (<span id="reviewCount">0</span> reviews)
-        </div>
-
-        <div class="review-list reveal" id="reviewList"></div>
-
-        <div class="review-form-box glass reveal">
-          <h3>Leave a Review</h3>
-          <form class="review-form" id="reviewForm">
-            <input id="reviewName" placeholder="Your name" required>
-            <input id="reviewPhoto" type="url" placeholder="Profile photo URL (optional)">
-
-            <div>
-              <p class="eyebrow" style="margin:0 0 8px">Your Rating</p>
-              <div class="star-picker" id="starPicker" role="group" aria-label="Select rating out of 5">
-                <button type="button" data-star="1" aria-label="1 star">★</button>
-                <button type="button" data-star="2" aria-label="2 stars">★</button>
-                <button type="button" data-star="3" aria-label="3 stars">★</button>
-                <button type="button" data-star="4" aria-label="4 stars">★</button>
-                <button type="button" data-star="5" aria-label="5 stars">★</button>
-              </div>
-            </div>
-
-            <textarea id="reviewComment" placeholder="Write your review..." required></textarea>
-            <button class="btn btn-primary" type="submit">Submit Review</button>
-            <p id="reviewStatus"></p>
-          </form>
-        </div>
+    <section id="services" class="section alt-bg">
+      <div class="container">
+        <h2>Services</h2>
+        <p>YouTube long-form editing, Reels &amp; Shorts editing, and color/audio cleanup.</p>
       </div>
     </section>
 
-    <section class="section contact" id="contact">
-      <div class="wrap">
-        <div class="contact-panel glass reveal">
-          <div class="eyebrow">HAVE A PROJECT IN MIND? / 06</div>
-          <h2>Let's make something <span class="gold">worth watching.</span></h2>
-          <p>Tell me what you're creating, the kind of edit you need and your timeline. I'll get back to you so we can discuss the next step.</p>
-          <div class="contact-actions">
-            <a class="btn btn-primary" href="mailto:arnabmondal1436@gmail.com?subject=Video%20Editing%20Enquiry">Email Me ↗</a>
-            <a class="btn btn-secondary" href="https://wa.me/918293529496" target="_blank" rel="noopener noreferrer">WhatsApp Me ↗</a>
-          </div>
-          <div class="contact-details">
-            <div><span>Email</span><a href="mailto:arnabmondal1436@gmail.com">arnabmondal1436@gmail.com</a></div>
-            <div><span>WhatsApp</span><a href="https://wa.me/918293529496" target="_blank" rel="noopener noreferrer">+91 82935 29496</a></div>
-            <div><span>Brand</span><a href="#home">ARNAB CLIPS</a></div>
-          </div>
-        </div>
+    <section id="about" class="section">
+      <div class="container">
+        <h2>About</h2>
+        <p>Focused on turning raw clips into clear, engaging stories.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="section alt-bg">
+      <div class="container">
+        <h2>Let's Work Together</h2>
+        <p>Email: <a href="mailto:arnabmondall1436@gmail.com">arnabmondall1436@gmail.com</a></p>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap footer-inner">
-      <span class="footer-brand">ARNAB CLIPS</span>
-      <span>© <span id="year"></span> Arnab Mondal. All rights reserved.</span>
-      <a href="#home">Back to top ↑</a>
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Arnab Mondal. All rights reserved.</p>
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="script.js"></script>
 </body>
 </html>
