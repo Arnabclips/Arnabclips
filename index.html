@@ -1,114 +1,1430 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arnab Clips — Video Editor</title>
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arnabclips — Arnab Mondal | Liquid Glass Video Editor Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Supabase JS Client for Live Reviews & Ratings -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#050508',
+                        cyanGlow: '#00f2fe',
+                        violetGlow: '#8b5cf6',
+                        indigoGlow: '#6366f1',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Base Obsidian Theme */
+        body {
+            background-color: #050508;
+            color: #f8fafc;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Animated Liquid Aurora Blobs */
+        .aurora-container {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(115px);
+            opacity: 0.38;
+            animation: floatBlob 18s ease-in-out infinite alternate;
+        }
+        .blob-1 {
+            width: 48vw;
+            height: 48vw;
+            background: radial-gradient(circle, #00f2fe 0%, #3b82f6 65%, transparent 100%);
+            top: -12%;
+            left: -10%;
+            animation-duration: 20s;
+        }
+        .blob-2 {
+            width: 42vw;
+            height: 42vw;
+            background: radial-gradient(circle, #8b5cf6 0%, #4f46e5 68%, transparent 100%);
+            bottom: -12%;
+            right: -6%;
+            animation-duration: 24s;
+            animation-delay: -5s;
+        }
+        .blob-3 {
+            width: 34vw;
+            height: 34vw;
+            background: radial-gradient(circle, #6366f1 0%, #06b6d4 70%, transparent 100%);
+            top: 42%;
+            left: 52%;
+            animation-duration: 22s;
+            animation-delay: -9s;
+        }
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(7vw, 5vh) scale(1.1); }
+            100% { transform: translate(-5vw, -4vh) scale(0.95); }
+        }
+
+        /* Liquid Glassmorphism Card */
+        .glass-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(450px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.13), transparent 45%);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .glass-card:hover::before {
+            opacity: 1;
+        }
+        .glass-card:hover {
+            border-color: rgba(255, 255, 255, 0.28);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.62), 0 0 28px rgba(0, 242, 254, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+        }
+
+        /* Sticky Liquid Glass Nav */
+        .glass-nav {
+            background: rgba(5, 5, 8, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Primary Liquid Glow Button */
+        .btn-liquid {
+            background: linear-gradient(135deg, #00f2fe 0%, #6366f1 50%, #8b5cf6 100%);
+            background-size: 200% 200%;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 24px rgba(0, 242, 254, 0.32);
+        }
+        .btn-liquid:hover {
+            background-position: 100% 0%;
+            box-shadow: 0 0 36px rgba(139, 92, 246, 0.55);
+            transform: translateY(-2px);
+        }
+
+        /* Editing Timeline Playhead Animation */
+        @keyframes movePlayhead {
+            0% { left: 2%; }
+            100% { left: 96%; }
+        }
+        .timeline-playhead {
+            animation: movePlayhead 9s linear infinite;
+        }
+        .timeline-paused .timeline-playhead {
+            animation-play-state: paused;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050508;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.18);
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 242, 254, 0.55);
+        }
+
+        /* Modal Backdrop */
+        .modal-backdrop {
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            background: rgba(5, 5, 8, 0.82);
+        }
+
+        /* Subtle Grain Texture Overlay */
+        .grain-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            pointer-events: none;
+            opacity: 0.03;
+            background-image: radial-gradient(#ffffff 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+    </style>
 </head>
-<body>
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a href="#top" class="brand">
-        <span class="brand-badge">AC</span>
-        <span class="brand-text">
-          <strong>ARNAB CLIPS</strong>
-          <small>EDIT WITH INTENT</small>
-        </span>
-      </a>
+<body class="relative selection:bg-cyan-400/30 selection:text-cyan-200">
 
-      <button
-        type="button"
-        class="menu-toggle"
-        id="menuToggle"
-        aria-expanded="false"
-        aria-controls="navMenu"
-        aria-label="Toggle navigation menu"
-      >
-        ☰
-      </button>
-
-      <nav class="nav-menu" id="navMenu" aria-label="Primary navigation">
-        <a href="#work">Work</a>
-        <a href="#services">Services</a>
-        <a href="#about">About</a>
-        <a href="#contact" class="nav-cta">Let's Talk</a>
-      </nav>
+    <!-- Liquid Aurora Background -->
+    <div class="aurora-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
     </div>
-  </header>
+    <div class="grain-overlay"></div>
 
-  <main id="top">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="status">AVAILABLE FOR EDITING PROJECTS</p>
-          <h1>Crafting <span>Stories.</span></h1>
-          <p class="lead">
-            Video editor focused on turning raw footage into engaging YouTube videos,
-            Instagram Reels and Shorts.
-          </p>
-          <div class="hero-actions">
-            <a href="#work" class="btn btn-primary">View My Work →</a>
-            <a href="#contact" class="btn btn-secondary">Contact Me</a>
-          </div>
+    <!-- Fixed Liquid Glass Navigation Bar -->
+    <header class="fixed top-4 left-0 right-0 z-40 px-4 sm:px-6 flex justify-center">
+        <nav class="glass-nav w-full max-w-6xl rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#home" class="font-display font-bold text-lg sm:text-xl tracking-wide flex items-center gap-2.5 group shrink-0">
+                <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-cyan-400 via-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-cyan-500/25 group-hover:rotate-12 transition-transform">
+                    <i class="fa-solid fa-play text-xs text-white ml-0.5"></i>
+                </span>
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-white via-cyan-100 to-violet-200">Arnab<span class="text-cyan-400">clips</span></span>
+            </a>
+
+            <!-- Desktop Menu Links -->
+            <div class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
+                <a href="#home" class="hover:text-cyan-300 transition-colors">Home</a>
+                <a href="#about" class="hover:text-cyan-300 transition-colors">About</a>
+                <a href="#services" class="hover:text-cyan-300 transition-colors">Services</a>
+                <a href="#works" class="hover:text-cyan-300 transition-colors">Works</a>
+                <a href="#timeline" class="hover:text-cyan-300 transition-colors">Timeline</a>
+                <a href="#reviews" class="hover:text-cyan-300 transition-colors">Reviews</a>
+                <a href="#swarm" class="hover:text-cyan-300 transition-colors flex items-center gap-1.5">
+                    <i class="fa-solid fa-atoms text-cyan-400 text-xs"></i>Swarm Studio
+                </a>
+                <a href="#contact" class="hover:text-cyan-300 transition-colors">Contact</a>
+            </div>
+
+            <!-- Desktop CTA & Mobile Menu Toggle -->
+            <div class="flex items-center gap-2.5">
+                <a href="#contact" class="btn-liquid hidden sm:inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold text-obsidian">
+                    Book a Cut
+                </a>
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="lg:hidden glass-card rounded-xl w-10 h-10 flex items-center justify-center text-white cursor-pointer">
+                    <i id="mobile-menu-icon" class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Frosted Glass Drawer -->
+    <div id="mobile-drawer" class="fixed inset-x-4 top-20 z-30 hidden lg:hidden">
+        <div class="glass-nav rounded-2xl p-4 flex flex-col gap-2 text-sm font-medium text-slate-200">
+            <a href="#home" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10 hover:text-cyan-300 transition-colors">Home</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10 hover:text-cyan-300 transition-colors">About</a>
+            <a href="#services" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10 hover:text-cyan-300 transition-colors">Services</a>
+            <a href="#works" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10 hover:text-cyan-300 transition-colors">Works</a>
+            <a href="#timeline" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10 hover:text-cyan-300 transition-colors">Timeline</a>
+            <a href="#reviews" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10 hover:text-cyan-300 transition-colors">Reviews</a>
+            <a href="#swarm" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10 hover:text-cyan-300 transition-colors flex items-center gap-2">
+                <i class="fa-solid fa-atoms text-cyan-400 text-xs"></i>Swarm Studio
+            </a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10 hover:text-cyan-300 transition-colors">Contact</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="btn-liquid mt-1 rounded-xl px-4 py-2.5 text-center font-semibold text-obsidian">Book a Cut</a>
         </div>
-
-        <div class="hero-card">
-          <p class="card-label">PORTRAIT / SHOWREEL</p>
-          <h2>Arnab Mondal</h2>
-          <p>Clean cuts, pacing, sound design, and short-form retention edits.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="work" class="section">
-      <div class="container">
-        <h2>Selected Work</h2>
-        <div class="cards">
-          <article class="card">
-            <h3>YouTube Video Edit</h3>
-            <p>Long-form storytelling, pacing, and clean visual polish.</p>
-          </article>
-          <article class="card">
-            <h3>Instagram Reel</h3>
-            <p>Fast hooks, captions, and vertical pacing for retention.</p>
-          </article>
-          <article class="card">
-            <h3>YouTube Short</h3>
-            <p>Crisp cuts and punchy visual highlights.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="services" class="section alt-bg">
-      <div class="container">
-        <h2>Services</h2>
-        <p>YouTube long-form editing, Reels &amp; Shorts editing, and color/audio cleanup.</p>
-      </div>
-    </section>
-
-    <section id="about" class="section">
-      <div class="container">
-        <h2>About</h2>
-        <p>Focused on turning raw clips into clear, engaging stories.</p>
-      </div>
-    </section>
-
-    <section id="contact" class="section alt-bg">
-      <div class="container">
-        <h2>Let's Work Together</h2>
-        <p>Email: <a href="mailto:arnabmondall1436@gmail.com">arnabmondall1436@gmail.com</a></p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <p>© <span id="year"></span> Arnab Mondal. All rights reserved.</p>
     </div>
-  </footer>
 
-  <script src="script.js"></script>
+    <main class="relative z-10">
+        <!-- 1. HOME / HERO SECTION -->
+        <section id="home" class="relative min-h-screen flex items-center justify-center pt-28 pb-16 px-4 sm:px-6 overflow-hidden">
+            <!-- Ambient Interactive Hero Swarm Canvas -->
+            <canvas id="hero-swarm-canvas" class="absolute inset-0 w-full h-full z-0 pointer-events-auto"></canvas>
+
+            <div class="relative z-10 max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pointer-events-none">
+                <!-- Left Text Column -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2.5 glass-card rounded-full px-4 py-1.5 mb-6 pointer-events-auto">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                        <span class="text-xs sm:text-sm font-medium text-cyan-100 tracking-wide">Arnabclips · Professional Video Editing & Color</span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-6xl xl:text-7xl font-bold tracking-tight leading-[1.06] mb-6">
+                        <span class="block text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.6)]">Editing Cinematic Stories</span>
+                        <span class="bg-clip-text text-transparent bg-gradient-to-r from-cyan-300 via-indigo-400 to-violet-400">by Arnab Mondal</span>
+                    </h1>
+
+                    <p class="text-base sm:text-xl text-slate-300 max-w-2xl mx-auto lg:mx-0 mb-10 font-light leading-relaxed">
+                        Turning raw footage into scroll-stopping Reels, high-retention YouTube videos, music videos, and commercials with liquid motion and crisp sound design.
+                    </p>
+
+                    <!-- Hero Buttons -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pointer-events-auto">
+                        <button onclick="openShowreelModal()" class="btn-liquid rounded-2xl px-8 py-4 text-sm sm:text-base font-bold text-obsidian flex items-center gap-2.5 cursor-pointer">
+                            <i class="fa-solid fa-circle-play text-lg"></i>
+                            Watch Showreel
+                        </button>
+                        <a href="#contact" class="glass-card rounded-2xl px-8 py-4 text-sm sm:text-base font-medium text-white flex items-center gap-2.5 hover:bg-white/10">
+                            Hire Me
+                            <i class="fa-solid fa-arrow-right text-cyan-300"></i>
+                        </a>
+                        <a href="#swarm" class="glass-card rounded-2xl px-6 py-4 text-sm sm:text-base font-medium text-cyan-300 flex items-center gap-2 hover:bg-white/10">
+                            <i class="fa-solid fa-atoms"></i>
+                            3D Swarm Studio
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Large Featured Portrait Slot -->
+                <div class="lg:col-span-5 flex justify-center pointer-events-auto">
+                    <div class="relative w-72 sm:w-80 lg:w-96 aspect-[4/5] rounded-3xl p-2 glass-card border border-cyan-400/30 shadow-[0_0_60px_rgba(0,242,254,0.18)] group">
+                        <!-- Replace the src URL below with your own large portrait photo -->
+                        <img id="arnab-hero-photo" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=900&q=80" onerror="this.src='https://placehold.co/600x750/0f172a/00f2fe?text=Arnab+Mondal'" alt="Arnab Mondal — Arnabclips" class="w-full h-full object-cover rounded-2xl transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute inset-2 rounded-2xl bg-gradient-to-t from-[#050508]/80 via-transparent to-transparent pointer-events-none"></div>
+                        <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between">
+                            <div>
+                                <div class="font-display font-bold text-white text-lg leading-tight">Arnab Mondal</div>
+                                <div class="text-xs text-cyan-300">Lead Editor · Arnabclips</div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-semibold flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Available
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll Hint -->
+            <a href="#about" class="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 text-slate-400 text-xs flex flex-col items-center gap-1.5 hover:text-cyan-300 transition">
+                <span>Move cursor over particles</span>
+                <i class="fa-solid fa-chevron-down animate-bounce text-cyan-400"></i>
+            </a>
+        </section>
+
+        <!-- 2. ABOUT SECTION -->
+        <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Left Profile Glass Card -->
+                <div class="lg:col-span-5 glass-card rounded-3xl p-7 sm:p-9">
+                    <div class="flex items-center gap-4 mb-6">
+                        <!-- Replace the src URL below with your own photo URL -->
+                        <div class="relative shrink-0">
+                            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=300&q=80" onerror="this.src='https://placehold.co/200x200/0f172a/00f2fe?text=Arnab'" alt="Arnab Mondal" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-cyan-400/50 shadow-lg shadow-cyan-500/20">
+                            <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-400 border-2 border-[#050508]" title="Available for projects"></span>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-2xl font-bold text-white">Arnab Mondal</h3>
+                            <p class="text-sm text-cyan-300 font-medium">Founder & Lead Editor, Arnabclips</p>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                        I craft edits that hold attention from the very first frame. Whether it's a fast-paced Instagram Reel, a story-driven YouTube documentary, or a moody music video, my focus is always on <span class="text-white font-medium">rhythm, emotion, and crisp visual polish</span>.
+                    </p>
+
+                    <!-- Software Stack Pills -->
+                    <div>
+                        <div class="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-3">Software Stack</div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3.5 py-1.5 rounded-xl bg-indigo-500/15 border border-indigo-400/30 text-indigo-200 text-xs font-medium"><i class="fa-solid fa-scissors mr-1.5"></i>CapCut Pro</span>
+                            <span class="px-3.5 py-1.5 rounded-xl bg-cyan-500/15 border border-cyan-400/30 text-cyan-200 text-xs font-medium"><i class="fa-solid fa-wand-sparkles mr-1.5"></i>Alight Motion</span>
+                            <span class="px-3.5 py-1.5 rounded-xl bg-blue-500/15 border border-blue-400/30 text-blue-200 text-xs font-medium"><i class="fa-solid fa-film mr-1.5"></i>Adobe Premiere</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Philosophy & Stats -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div>
+                        <span class="text-cyan-400 text-xs font-semibold uppercase tracking-[0.2em]">About Me</span>
+                        <h2 class="font-display text-3xl sm:text-5xl font-bold mt-2">Turning Raw Clips into <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-violet-400">Visual Impact</span></h2>
+                        <p class="text-slate-400 text-sm sm:text-base mt-4 leading-relaxed">
+                            Every cut has a purpose. At <span class="text-white font-medium">Arnabclips</span>, I combine tight pacing, custom sound design, smooth speed ramps, and cinematic color grading so creators and brands stand out in a crowded feed.
+                        </p>
+                    </div>
+
+                    <!-- Stats Grid -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        <div class="glass-card rounded-2xl p-5 text-center">
+                            <div class="font-display text-2xl sm:text-3xl font-bold text-cyan-300">13+</div>
+                            <div class="text-xs text-slate-400 mt-1">Projects Edited</div>
+                        </div>
+                        <div class="glass-card rounded-2xl p-5 text-center">
+                            <div class="font-display text-2xl sm:text-3xl font-bold text-indigo-300">7k</div>
+                            <div class="text-xs text-slate-400 mt-1">Views Generated</div>
+                        </div>
+                        <div class="glass-card rounded-2xl p-5 text-center">
+                            <div class="font-display text-2xl sm:text-3xl font-bold text-violet-300">6 months</div>
+                            <div class="text-xs text-slate-400 mt-1">Experience</div>
+                        </div>
+                        <div class="glass-card rounded-2xl p-5 text-center">
+                            <div class="font-display text-2xl sm:text-3xl font-bold text-cyan-200">96.78%</div>
+                            <div class="text-xs text-slate-400 mt-1">Client Satisfaction</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SERVICES SECTION -->
+        <section id="services" class="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-cyan-400 text-xs font-semibold uppercase tracking-[0.2em]">What I Do</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold mt-2">Editing <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-violet-400">Services</span></h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service 1 -->
+                <div class="glass-card rounded-3xl p-6 group">
+                    <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-bolt text-xl text-cyan-300"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold mb-2">Reels & Shorts Editing</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">High-retention vertical edits with engaging hooks, animated captions, punchy SFX, and trending pacing for Instagram & YouTube Shorts.</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="glass-card rounded-3xl p-6 group">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-brands fa-youtube text-xl text-indigo-300"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold mb-2">YouTube Long-Form</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Story-driven vlogs, tech reviews, podcasts, and documentary-style edits built to maximize watch time and average view duration.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="glass-card rounded-3xl p-6 group">
+                    <div class="w-12 h-12 rounded-2xl bg-violet-500/15 border border-violet-400/30 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-clapperboard text-xl text-violet-300"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold mb-2">Music Videos & Cinematic Cuts</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Beat-synced transitions, speed ramps, creative visual effects, and seamless storytelling tailored for artists and brands.</p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="glass-card rounded-3xl p-6 group">
+                    <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-violet-400/30 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-palette text-xl text-cyan-200"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold mb-2">Color Grading & Sound Design</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Cinematic film looks in DaVinci Resolve paired with layered risers, whooshes, hits, and crisp vocal mastering.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. WORKS / PORTFOLIO SECTION -->
+        <section id="works" class="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+                <div>
+                    <span class="text-violet-400 text-xs font-semibold uppercase tracking-[0.2em]">Featured Edits</span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold mt-2">Selected <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-violet-400">Works</span></h2>
+                </div>
+
+                <!-- Filter Pills -->
+                <div class="flex flex-wrap gap-2" id="filter-container">
+                    <button data-filter="all" class="filter-btn glass-card rounded-xl px-4 py-2 text-xs sm:text-sm font-medium text-white border-cyan-400/60 bg-white/10 cursor-pointer">All</button>
+                    <button data-filter="reels" class="filter-btn glass-card rounded-xl px-4 py-2 text-xs sm:text-sm font-medium text-slate-300 hover:text-white cursor-pointer">Reels</button>
+                    <button data-filter="youtube" class="filter-btn glass-card rounded-xl px-4 py-2 text-xs sm:text-sm font-medium text-slate-300 hover:text-white cursor-pointer">YouTube</button>
+                    <button data-filter="commercial" class="filter-btn glass-card rounded-xl px-4 py-2 text-xs sm:text-sm font-medium text-slate-300 hover:text-white cursor-pointer">Commercial</button>
+                    <button data-filter="color" class="filter-btn glass-card rounded-xl px-4 py-2 text-xs sm:text-sm font-medium text-slate-300 hover:text-white cursor-pointer">Color Grading</button>
+                </div>
+            </div>
+
+            <!-- Projects Grid -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- 5. TIMELINE SECTION -->
+        <section id="timeline" class="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-indigo-400 text-xs font-semibold uppercase tracking-[0.2em]">Editing Pipeline</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold mt-2">Interactive <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 to-cyan-300">Timeline</span></h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-3">Inside Arnabclips' multi-track post-production workflow from raw assembly to final master.</p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-4 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-5 border-b border-white/10">
+                    <div class="flex items-center gap-3">
+                        <button id="timeline-toggle-btn" onclick="toggleTimelinePlayback()" class="w-10 h-10 rounded-xl bg-cyan-400/20 border border-cyan-400/40 text-cyan-300 flex items-center justify-center hover:bg-cyan-400/30 transition cursor-pointer">
+                            <i id="timeline-toggle-icon" class="fa-solid fa-pause"></i>
+                        </button>
+                        <div>
+                            <div class="font-mono text-xs sm:text-sm text-white tracking-wider">00:01:08:14</div>
+                            <div class="text-[11px] text-slate-400">ARNABCLIPS_MASTER_4K_24FPS</div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                        <span class="px-3 py-1 rounded-lg bg-blue-500/20 border border-blue-400/30 text-blue-200">Premiere Pro</span>
+                        <span class="px-3 py-1 rounded-lg bg-violet-500/20 border border-violet-400/30 text-violet-200">After Effects</span>
+                        <span class="px-3 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/30 text-cyan-200">DaVinci Resolve</span>
+                        <span class="px-3 py-1 rounded-lg bg-indigo-500/20 border border-indigo-400/30 text-indigo-200">CapCut Pro</span>
+                    </div>
+                </div>
+
+                <!-- Tracks -->
+                <div id="timeline-container" class="relative space-y-3 overflow-hidden rounded-2xl bg-black/45 p-4 border border-white/5">
+                    <div class="timeline-playhead absolute top-0 bottom-0 w-0.5 bg-cyan-400 z-20 shadow-[0_0_12px_#00f2fe]">
+                        <div class="w-3 h-3 -ml-[5px] -mt-1 bg-cyan-400 rotate-45 rounded-[2px]"></div>
+                    </div>
+
+                    <div class="flex justify-between text-[10px] font-mono text-slate-500 pb-2 pl-20 sm:pl-28">
+                        <span>00:00</span><span>00:15</span><span>00:30</span><span>00:45</span><span>01:00</span><span>01:15</span>
+                    </div>
+
+                    <!-- VFX -->
+                    <div class="flex items-center gap-3">
+                        <div class="w-16 sm:w-24 text-[11px] font-mono text-violet-300 shrink-0"><i class="fa-solid fa-wand-sparkles mr-1"></i>VFX 3</div>
+                        <div class="flex-1 h-9 rounded-lg bg-white/5 relative flex gap-2 px-1 items-center">
+                            <div class="h-7 rounded-md bg-gradient-to-r from-violet-600/80 to-indigo-500/80 border border-violet-300/40 px-2.5 flex items-center text-[10px] font-medium text-white w-[30%] ml-[8%] truncate">Kinetic Captions</div>
+                            <div class="h-7 rounded-md bg-gradient-to-r from-indigo-600/80 to-cyan-500/80 border border-cyan-300/40 px-2.5 flex items-center text-[10px] font-medium text-white w-[26%] ml-[14%] truncate">Liquid Glow Overlay</div>
+                        </div>
+                    </div>
+
+                    <!-- Color Grade -->
+                    <div class="flex items-center gap-3">
+                        <div class="w-16 sm:w-24 text-[11px] font-mono text-cyan-200 shrink-0"><i class="fa-solid fa-palette mr-1"></i>CLR 2</div>
+                        <div class="flex-1 h-9 rounded-lg bg-white/5 relative flex px-1 items-center">
+                            <div class="h-7 rounded-md bg-gradient-to-r from-cyan-500/70 via-indigo-500/70 to-violet-500/70 border border-cyan-300/40 px-3 flex items-center text-[10px] font-medium text-white w-[94%] truncate">Adjustment Layer — DaVinci Cinematic Print LUT</div>
+                        </div>
+                    </div>
+
+                    <!-- Video Cut -->
+                    <div class="flex items-center gap-3">
+                        <div class="w-16 sm:w-24 text-[11px] font-mono text-cyan-300 shrink-0"><i class="fa-solid fa-film mr-1"></i>VID 1</div>
+                        <div class="flex-1 h-10 rounded-lg bg-white/5 relative flex gap-1 px-1 items-center">
+                            <div class="h-8 rounded-md bg-cyan-500/35 border border-cyan-300/40 px-2 flex items-center text-[10px] text-cyan-100 w-[24%] truncate">Hook_Open_01.mp4</div>
+                            <div class="h-8 rounded-md bg-indigo-500/35 border border-indigo-300/40 px-2 flex items-center text-[10px] text-indigo-100 w-[22%] truncate">Beat_Match_Cut.mov</div>
+                            <div class="h-8 rounded-md bg-cyan-500/35 border border-cyan-300/40 px-2 flex items-center text-[10px] text-cyan-100 w-[28%] truncate">SpeedRamp_Broll.braw</div>
+                            <div class="h-8 rounded-md bg-violet-500/35 border border-violet-300/40 px-2 flex items-center text-[10px] text-violet-100 w-[22%] truncate">Arnabclips_Outro.mov</div>
+                        </div>
+                    </div>
+
+                    <!-- Audio / SFX -->
+                    <div class="flex items-center gap-3">
+                        <div class="w-16 sm:w-24 text-[11px] font-mono text-emerald-300 shrink-0"><i class="fa-solid fa-volume-high mr-1"></i>AUD 1</div>
+                        <div class="flex-1 h-9 rounded-lg bg-white/5 relative flex gap-1.5 px-1 items-center">
+                            <div class="h-7 rounded-md bg-emerald-500/30 border border-emerald-400/40 px-2.5 flex items-center text-[10px] text-emerald-100 w-[45%] truncate">Whoosh + Bass Riser SFX</div>
+                            <div class="h-7 rounded-md bg-teal-500/30 border border-teal-400/40 px-2.5 flex items-center text-[10px] text-teal-100 w-[50%] truncate">Final Mastered Mix (-14 LUFS)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. DEDICATED SWARM STUDIO SECTION -->
+        <section id="swarm" class="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-cyan-400 text-xs font-semibold uppercase tracking-[0.2em]">Interactive Playground</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold mt-2">Swarm <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-indigo-400 to-violet-400">Studio</span></h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-3">Move your mouse or finger over the canvas to disrupt the particles, then morph or rebuild them into iconic shapes.</p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-4 sm:p-6">
+                <!-- Dedicated Interactive Canvas -->
+                <div class="relative w-full h-[360px] sm:h-[460px] rounded-2xl bg-[#04040a] border border-white/10 overflow-hidden">
+                    <canvas id="studio-swarm-canvas" class="w-full h-full block cursor-crosshair"></canvas>
+                    <!-- Live Mode Badge -->
+                    <div class="absolute top-4 left-4 glass-card rounded-full px-3.5 py-1 text-xs font-mono text-cyan-300 pointer-events-none">
+                        MODE: <span id="swarm-mode-label">ARNABCLIPS</span>
+                    </div>
+                </div>
+
+                <!-- Glowing Glass Controls -->
+                <div class="mt-6 flex flex-col lg:flex-row items-center justify-between gap-4">
+                    <!-- Shape Morph Buttons -->
+                    <div class="flex flex-wrap items-center justify-center gap-2">
+                        <span class="text-xs text-slate-400 mr-1 font-medium">Morph Shape:</span>
+                        <button onclick="setSwarmShape('play')" class="swarm-ctrl-btn glass-card rounded-xl px-4 py-2 text-xs sm:text-sm font-medium text-slate-200 hover:text-cyan-300 cursor-pointer">Play Emblem</button>
+                        <button onclick="setSwarmShape('text')" class="swarm-ctrl-btn glass-card rounded-xl px-4 py-2 text-xs sm:text-sm font-medium text-cyan-300 border-cyan-400/60 bg-white/10 cursor-pointer">Arnabclips Text</button>
+                        <button onclick="setSwarmShape('frame')" class="swarm-ctrl-btn glass-card rounded-xl px-4 py-2 text-xs sm:text-sm font-medium text-slate-200 hover:text-cyan-300 cursor-pointer">Cinema Frame</button>
+                        <button onclick="setSwarmShape('wave')" class="swarm-ctrl-btn glass-card rounded-xl px-4 py-2 text-xs sm:text-sm font-medium text-slate-200 hover:text-cyan-300 cursor-pointer">Audio Wave</button>
+                        <button onclick="setSwarmShape('sphere3d')" class="swarm-ctrl-btn glass-card rounded-xl px-4 py-2 text-xs sm:text-sm font-medium text-slate-200 hover:text-cyan-300 cursor-pointer"><i class="fa-solid fa-cube mr-1"></i>3D Sphere</button>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex items-center gap-3">
+                        <button onclick="scatterAllSwarms()" class="glass-card rounded-xl px-5 py-2.5 text-xs sm:text-sm font-semibold text-pink-300 hover:text-white border-pink-400/30 cursor-pointer flex items-center gap-2">
+                            <i class="fa-solid fa-explosion"></i>
+                            Scatter Swarm
+                        </button>
+                        <button onclick="rebuildCurrentSwarm()" class="btn-liquid rounded-xl px-5 py-2.5 text-xs sm:text-sm font-bold text-obsidian cursor-pointer flex items-center gap-2">
+                            <i class="fa-solid fa-arrows-rotate"></i>
+                            Rebuild Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6.5 CLIENT REVIEWS / TESTIMONIALS SECTION -->
+        <section id="reviews" class="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-cyan-400 text-xs font-semibold uppercase tracking-[0.2em]">Client Feedback</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold mt-2">Client <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-violet-400">Reviews</span></h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-3">Read verified feedback or leave your own rating powered by <span class="text-emerald-300 font-medium">Supabase</span>.</p>
+            </div>
+
+            <!-- Dynamic Reviews Grid (Loaded from Supabase / Local Fallback) -->
+            <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10"></div>
+
+            <!-- Submit Your Review Form -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 max-w-3xl mx-auto border border-cyan-400/20">
+                <h3 class="font-display text-xl font-bold text-white mb-1 flex items-center gap-2">
+                    <i class="fa-solid fa-pen-to-square text-cyan-400"></i> Leave a Review
+                </h3>
+                <p class="text-xs text-slate-400 mb-5">Share your experience working with Arnabclips. Your rating appears instantly below.</p>
+
+                <form id="review-form" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <input id="rev-name" type="text" required placeholder="Your Name" class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition">
+                        <input id="rev-role" type="text" placeholder="Role / Channel (e.g. YouTuber)" class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition">
+                    </div>
+
+                    <!-- Interactive Star Rating Picker -->
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs text-slate-300 font-medium">Your Rating:</span>
+                        <div id="star-picker" class="flex items-center gap-1.5 text-lg text-amber-400 cursor-pointer">
+                            <i data-star="1" class="fa-solid fa-star"></i>
+                            <i data-star="2" class="fa-solid fa-star"></i>
+                            <i data-star="3" class="fa-solid fa-star"></i>
+                            <i data-star="4" class="fa-solid fa-star"></i>
+                            <i data-star="5" class="fa-solid fa-star"></i>
+                        </div>
+                        <span id="star-label" class="text-xs font-mono text-cyan-300">5/5</span>
+                    </div>
+
+                    <textarea id="rev-comment" rows="3" required placeholder="Write a short review about your video edit..." class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition resize-none"></textarea>
+
+                    <button type="submit" id="rev-submit-btn" class="btn-liquid rounded-xl px-6 py-3 text-sm font-bold text-obsidian cursor-pointer inline-flex items-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i> Submit Review
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 7. CONTACT SECTION -->
+        <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 py-20">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-cyan-400 text-xs font-semibold uppercase tracking-[0.2em]">Let's Work Together</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold mt-2">Get In <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-violet-400">Touch</span></h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-3">Ready to level up your content? Reach out directly to <span class="text-white font-medium">Arnab Mondal</span> via WhatsApp, call, email, or the form below.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Direct Contact Cards -->
+                <div class="lg:col-span-5 space-y-4">
+                    <!-- Phone Card -->
+                    <a href="tel:8293529496" class="glass-card rounded-3xl p-6 flex items-center gap-4 group block">
+                        <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-300 text-xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-400 uppercase tracking-wider">Call Arnab Mondal</div>
+                            <div class="font-display text-lg font-bold text-white group-hover:text-cyan-300 transition-colors">+91 8293529496</div>
+                        </div>
+                    </a>
+
+                    <!-- WhatsApp Card -->
+                    <a href="https://wa.me/918293529496?text=Hi%20Arnab%2C%20I%20saw%20your%20Arnabclips%20portfolio%20and%20want%20to%20discuss%20a%20video%20editing%20project." target="_blank" rel="noopener noreferrer" class="glass-card rounded-3xl p-6 flex items-center gap-4 group block border-emerald-400/20">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-300 text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-400 uppercase tracking-wider">WhatsApp Quick Chat</div>
+                            <div class="font-display text-lg font-bold text-emerald-300 group-hover:text-emerald-200 transition-colors">Message on WhatsApp →</div>
+                        </div>
+                    </a>
+
+                    <!-- Email Card -->
+                    <a href="mailto:arnabmondal1436@gmail.com" class="glass-card rounded-3xl p-6 flex items-center gap-4 group block">
+                        <div class="w-12 h-12 rounded-2xl bg-violet-500/15 border border-violet-400/30 flex items-center justify-center text-violet-300 text-xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-xs text-slate-400 uppercase tracking-wider">Email Directly</div>
+                            <div class="font-display text-sm sm:text-base font-bold text-white group-hover:text-violet-300 transition-colors truncate">arnabmondal1436@gmail.com</div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Inquiry Form -->
+                <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-9">
+                    <form id="contact-form" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-2">Your Name</label>
+                                <input type="text" required placeholder="Your Name" class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-2">Email Address</label>
+                                <input type="email" required placeholder="you@example.com" class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-2">Service Needed</label>
+                            <select class="w-full rounded-xl bg-[#0c0f1d] border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400 transition">
+                                <option>Reels & Shorts Editing</option>
+                                <option>YouTube Long-Form Edit</option>
+                                <option>Music Video / Cinematic Cut</option>
+                                <option>Color Grading & Sound Design</option>
+                                <option>Monthly Editing Retainer</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-2">Project Details</label>
+                            <textarea rows="4" required placeholder="Share your footage link, reference style, and deadline..." class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="btn-liquid w-full rounded-2xl py-4 text-sm sm:text-base font-bold text-obsidian cursor-pointer flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            Send Inquiry to Arnabclips
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-white/10 py-8 px-4 text-center text-xs text-slate-400">
+        <p>© 2026 <span class="text-white font-semibold">Arnabclips</span> · Edited by <span class="text-cyan-300">Arnab Mondal</span> · <a href="tel:8293529496" class="hover:text-cyan-300">8293529496</a> · <a href="mailto:arnabmondal1436@gmail.com" class="hover:text-cyan-300">arnabmondal1436@gmail.com</a></p>
+    </footer>
+
+    <!-- SHOWREEL MODAL -->
+    <div id="showreel-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+        <div class="glass-card w-full max-w-4xl rounded-3xl overflow-hidden shadow-2xl border border-white/20">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse"></span>
+                    <span class="font-display font-semibold text-sm sm:text-base">Arnabclips — 2026 Official Showreel (4K HDR)</span>
+                </div>
+                <button onclick="closeShowreelModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300 hover:text-white cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="relative aspect-video bg-gradient-to-br from-[#071124] via-[#120b2e] to-[#05060b] flex items-center justify-center overflow-hidden">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_40%,rgba(0,242,254,0.22),transparent_50%),radial-gradient(circle_at_70%_60%,rgba(139,92,246,0.24),transparent_50%)] animate-pulse"></div>
+                <div class="relative z-10 text-center px-6">
+                    <div class="w-20 h-20 rounded-full glass-card flex items-center justify-center mx-auto mb-4 cursor-pointer hover:scale-110 transition-transform" onclick="toggleShowreelPlay()">
+                        <i id="showreel-play-icon" class="fa-solid fa-pause text-2xl text-cyan-300"></i>
+                    </div>
+                    <div class="font-display text-xl sm:text-2xl font-bold text-white tracking-wide" id="showreel-status-text">Playing Arnabclips Showreel...</div>
+                    <p class="text-xs text-slate-300 mt-1">Demo preview · Embed your YouTube/Drive link here</p>
+                </div>
+                <div class="absolute top-4 left-4 text-[10px] font-mono text-cyan-300/80">REC ● 24.00 FPS</div>
+                <div class="absolute top-4 right-4 text-[10px] font-mono text-slate-300/80">ARNABCLIPS DI</div>
+            </div>
+            <div class="px-6 py-4 bg-black/50 flex flex-col gap-3">
+                <input type="range" min="0" max="100" value="32" class="w-full accent-cyan-400 cursor-pointer h-1.5 bg-white/15 rounded-lg">
+                <div class="flex items-center justify-between text-xs text-slate-300">
+                    <div class="flex items-center gap-4">
+                        <button onclick="toggleShowreelPlay()" class="hover:text-cyan-300 cursor-pointer"><i id="showreel-btn-icon" class="fa-solid fa-pause"></i></button>
+                        <span class="font-mono">00:44 / 02:10</span>
+                    </div>
+                    <span class="font-mono text-[11px] text-cyan-300">4K · 60Mbps</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROJECT DETAIL MODAL -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+        <div class="glass-card w-full max-w-3xl rounded-3xl overflow-hidden border border-white/20 max-h-[90vh] overflow-y-auto">
+            <div class="relative h-56 sm:h-72 overflow-hidden">
+                <img id="pm-image" src="" alt="Project Cover" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#050508] via-[#050508]/40 to-transparent"></div>
+                <button onclick="closeProjectModal()" class="absolute top-4 right-4 w-9 h-9 rounded-xl glass-card flex items-center justify-center text-white cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="absolute bottom-5 left-6 right-6">
+                    <span id="pm-category" class="text-xs font-semibold uppercase tracking-widest text-cyan-300"></span>
+                    <h3 id="pm-title" class="font-display text-2xl sm:text-3xl font-bold text-white mt-1"></h3>
+                </div>
+            </div>
+            <div class="p-6 sm:p-8 space-y-6">
+                <p id="pm-desc" class="text-slate-300 text-sm sm:text-base leading-relaxed"></p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5">
+                        <div class="text-[10px] uppercase tracking-wider text-slate-400">Software</div>
+                        <div id="pm-software" class="text-xs sm:text-sm font-semibold text-white mt-1"></div>
+                    </div>
+                    <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5">
+                        <div class="text-[10px] uppercase tracking-wider text-slate-400">Color Grade</div>
+                        <div id="pm-color" class="text-xs sm:text-sm font-semibold text-cyan-300 mt-1"></div>
+                    </div>
+                    <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5">
+                        <div class="text-[10px] uppercase tracking-wider text-slate-400">Cut Style</div>
+                        <div id="pm-style" class="text-xs sm:text-sm font-semibold text-violet-300 mt-1"></div>
+                    </div>
+                    <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5">
+                        <div class="text-[10px] uppercase tracking-wider text-slate-400">Frame Rate</div>
+                        <div id="pm-fps" class="text-xs sm:text-sm font-semibold text-indigo-300 mt-1"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden glass-card rounded-2xl px-5 py-3.5 border border-cyan-400/40 flex items-center gap-3 shadow-2xl">
+        <i class="fa-solid fa-circle-check text-cyan-400 text-lg"></i>
+        <span id="toast-message" class="text-sm font-medium text-white">Done!</span>
+    </div>
+
+    <script>
+        /* =========================================================
+           1. MOBILE MENU DRAWER
+        ========================================================= */
+        function toggleMobileMenu() {
+            const drawer = document.getElementById('mobile-drawer');
+            const icon = document.getElementById('mobile-menu-icon');
+            const isHidden = drawer.classList.contains('hidden');
+            if (isHidden) {
+                drawer.classList.remove('hidden');
+                icon.className = 'fa-solid fa-xmark';
+            } else {
+                drawer.classList.add('hidden');
+                icon.className = 'fa-solid fa-bars';
+            }
+        }
+
+        /* =========================================================
+           2. PORTFOLIO DATA & RENDERING
+        ========================================================= */
+        const projectsData = [
+            {
+                id: 1,
+                title: "Viral Streetwear Reel Edit",
+                client: "Arnabclips Showcase",
+                category: "reels",
+                categoryLabel: "Reels",
+                duration: "00:34",
+                role: "Editor & Sound Design",
+                image: "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x500/0f172a/00f2fe?text=Viral+Reel",
+                software: "Premiere Pro + AE",
+                color: "Teal & Contrast",
+                style: "Whip Pan & Match Cut",
+                fps: "60fps → 24fps",
+                desc: "High-retention vertical 9:16 edit crafted with beat-synced speed ramps, kinetic captions, and punchy riser SFX."
+            },
+            {
+                id: 2,
+                title: "Tech Creator Documentary",
+                client: "YouTube Long-Form",
+                category: "youtube",
+                categoryLabel: "YouTube",
+                duration: "12:40",
+                role: "Lead Video Editor",
+                image: "https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x500/111827/8b5cf6?text=YouTube+Edit",
+                software: "Premiere Pro",
+                color: "Clean Neutral Rec.709",
+                style: "Retention Storytelling",
+                fps: "24fps 4K",
+                desc: "Engaging long-form YouTube edit featuring clean motion graphics callouts, B-roll pacing, and seamless audio mixing."
+            },
+            {
+                id: 3,
+                title: "Neon Velocity — Ad Film",
+                client: "Automotive Brand",
+                category: "commercial",
+                categoryLabel: "Commercial",
+                duration: "01:05",
+                role: "Editor & Colorist",
+                image: "https://images.unsplash.com/photo-1550355291-bbee04a92027?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x500/0b132b/00f2fe?text=Neon+Velocity",
+                software: "Premiere + Resolve",
+                color: "Cyan / Violet LUT",
+                style: "Aggressive Speed Ramps",
+                fps: "24fps / 120fps",
+                desc: "Dynamic nocturnal automotive commercial cut to synthesized bass drops with glowing specular color grading."
+            },
+            {
+                id: 4,
+                title: "Midnight Beats — Visual Cut",
+                client: "Indie Music Artist",
+                category: "color",
+                categoryLabel: "Color Grading",
+                duration: "03:18",
+                role: "Colorist & VFX",
+                image: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x500/1a1033/6366f1?text=Color+Grade",
+                software: "DaVinci Resolve",
+                color: "Film Halation 35mm",
+                style: "Atmospheric Pacing",
+                fps: "24fps",
+                desc: "Custom DaVinci Resolve grade emphasizing neon halation, deep obsidian shadows, and smooth skin tones."
+            },
+            {
+                id: 5,
+                title: "Audio Gear Launch Spot",
+                client: "Tech Brand",
+                category: "commercial",
+                categoryLabel: "Commercial",
+                duration: "00:48",
+                role: "Motion & Edit",
+                image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x500/0d1b2a/00f2fe?text=Product+Spot",
+                software: "After Effects + PR",
+                color: "Minimalist Cobalt",
+                style: "Macro Precision Cuts",
+                fps: "60fps",
+                desc: "Sleek product reveal combining clean macro cuts with glassmorphic HUD animations and crisp spatial sound design."
+            },
+            {
+                id: 6,
+                title: "Creator Lifestyle Vlog",
+                client: "Instagram Series",
+                category: "reels",
+                categoryLabel: "Reels",
+                duration: "00:42",
+                role: "Editor & Colorist",
+                image: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x500/0f172a/8b5cf6?text=Lifestyle+Reel",
+                software: "CapCut Pro + Resolve",
+                color: "Warm Golden Hour",
+                style: "Seamless Transitions",
+                fps: "30fps",
+                desc: "Fast turnaround social reel with smooth mask transitions, rhythmic cuts, and vibrant film-inspired colors."
+            }
+        ];
+
+        function renderProjects(filter = 'all') {
+            const grid = document.getElementById('projects-grid');
+            const filtered = filter === 'all' ? projectsData : projectsData.filter(p => p.category === filter);
+            grid.innerHTML = filtered.map(p => `
+                <article onclick="openProjectModal(${p.id})" class="glass-card rounded-3xl overflow-hidden group cursor-pointer flex flex-col">
+                    <div class="relative aspect-[16/10] overflow-hidden">
+                        <img src="${p.image}" onerror="this.src='${p.fallback}'" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#050508]/90 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/30 backdrop-blur-[2px]">
+                            <div class="w-14 h-14 rounded-full bg-white/15 border border-white/40 backdrop-blur-md flex items-center justify-center scale-90 group-hover:scale-100 transition-transform">
+                                <i class="fa-solid fa-play text-white text-lg ml-1"></i>
+                            </div>
+                        </div>
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-[10px] font-semibold uppercase tracking-wider text-cyan-300">${p.categoryLabel}</span>
+                        <span class="absolute bottom-3 right-3 px-2.5 py-0.5 rounded-lg bg-black/60 backdrop-blur-md font-mono text-[11px] text-white">${p.duration}</span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between relative z-10">
+                        <div>
+                            <h3 class="font-display text-lg font-bold text-white group-hover:text-cyan-300 transition-colors">${p.title}</h3>
+                            <p class="text-xs text-slate-400 mt-1">${p.client}</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+                            <span class="text-slate-300"><i class="fa-solid fa-sliders text-violet-400 mr-1.5"></i>${p.role}</span>
+                            <span class="text-cyan-300 font-medium group-hover:translate-x-1 transition-transform">Details →</span>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+            attachSpotlightEffect();
+        }
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('border-cyan-400/60', 'bg-white/10', 'text-white');
+                    b.classList.add('text-slate-300');
+                });
+                btn.classList.add('border-cyan-400/60', 'bg-white/10', 'text-white');
+                btn.classList.remove('text-slate-300');
+                renderProjects(btn.dataset.filter);
+            });
+        });
+
+        /* =========================================================
+           3. SPOTLIGHT, MODALS, TIMELINE & TOAST
+        ========================================================= */
+        function attachSpotlightEffect() {
+            document.querySelectorAll('.glass-card').forEach(card => {
+                card.onmousemove = e => {
+                    const rect = card.getBoundingClientRect();
+                    card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                    card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+                };
+            });
+        }
+
+        let showreelPlaying = true;
+        function openShowreelModal() {
+            document.getElementById('showreel-modal').classList.remove('hidden');
+            document.getElementById('showreel-modal').classList.add('flex');
+        }
+        function closeShowreelModal() {
+            document.getElementById('showreel-modal').classList.add('hidden');
+            document.getElementById('showreel-modal').classList.remove('flex');
+        }
+        function toggleShowreelPlay() {
+            showreelPlaying = !showreelPlaying;
+            document.getElementById('showreel-play-icon').className = showreelPlaying ? 'fa-solid fa-pause text-2xl text-cyan-300' : 'fa-solid fa-play text-2xl text-cyan-300 ml-1';
+            document.getElementById('showreel-btn-icon').className = showreelPlaying ? 'fa-solid fa-pause' : 'fa-solid fa-play';
+            document.getElementById('showreel-status-text').innerText = showreelPlaying ? 'Playing Arnabclips Showreel...' : 'Paused';
+        }
+
+        function openProjectModal(id) {
+            const p = projectsData.find(item => item.id === id);
+            if (!p) return;
+            document.getElementById('pm-image').src = p.image;
+            document.getElementById('pm-category').innerText = p.categoryLabel;
+            document.getElementById('pm-title').innerText = p.title;
+            document.getElementById('pm-desc').innerText = p.desc;
+            document.getElementById('pm-software').innerText = p.software;
+            document.getElementById('pm-color').innerText = p.color;
+            document.getElementById('pm-style').innerText = p.style;
+            document.getElementById('pm-fps').innerText = p.fps;
+            document.getElementById('project-modal').classList.remove('hidden');
+            document.getElementById('project-modal').classList.add('flex');
+        }
+        function closeProjectModal() {
+            document.getElementById('project-modal').classList.add('hidden');
+            document.getElementById('project-modal').classList.remove('flex');
+        }
+
+        let timelinePlaying = true;
+        function toggleTimelinePlayback() {
+            timelinePlaying = !timelinePlaying;
+            const container = document.getElementById('timeline-container');
+            const icon = document.getElementById('timeline-toggle-icon');
+            container.classList.toggle('timeline-paused', !timelinePlaying);
+            icon.className = timelinePlaying ? 'fa-solid fa-pause' : 'fa-solid fa-play';
+        }
+
+        document.getElementById('contact-form').addEventListener('submit', e => {
+            e.preventDefault();
+            showToast('Inquiry sent! Arnab Mondal will contact you shortly.');
+            e.target.reset();
+        });
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').innerText = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3800);
+        }
+
+        /* =========================================================
+           4. REUSABLE SWARM REBUILD ENGINE (Hero + Swarm Studio)
+        ========================================================= */
+        class SwarmEngine {
+            constructor(canvasId, particleCount, initialShape = 'play') {
+                this.canvas = document.getElementById(canvasId);
+                this.ctx = this.canvas.getContext('2d');
+                this.particleCount = particleCount;
+                this.shape = initialShape;
+                this.particles = [];
+                this.mouse = { x: null, y: null, radius: 120 };
+                this.bindEvents();
+                this.resize();
+                this.initParticles();
+            }
+
+            bindEvents() {
+                this.canvas.addEventListener('mousemove', e => {
+                    const rect = this.canvas.getBoundingClientRect();
+                    this.mouse.x = e.clientX - rect.left;
+                    this.mouse.y = e.clientY - rect.top;
+                });
+                this.canvas.addEventListener('mouseleave', () => {
+                    this.mouse.x = null;
+                    this.mouse.y = null;
+                });
+                this.canvas.addEventListener('touchmove', e => {
+                    const rect = this.canvas.getBoundingClientRect();
+                    this.mouse.x = e.touches[0].clientX - rect.left;
+                    this.mouse.y = e.touches[0].clientY - rect.top;
+                }, { passive: true });
+                this.canvas.addEventListener('touchend', () => {
+                    this.mouse.x = null;
+                    this.mouse.y = null;
+                });
+            }
+
+            resize() {
+                const parent = this.canvas.parentElement;
+                this.canvas.width = parent.clientWidth || window.innerWidth;
+                this.canvas.height = parent.clientHeight || 400;
+                if (this.particles.length > 0) {
+                    this.buildShapeTargets(this.shape);
+                }
+            }
+
+            initParticles() {
+                const colors = ['#00f2fe', '#6366f1', '#8b5cf6', '#38bdf8', '#e0f2fe'];
+                this.particles = Array.from({ length: this.particleCount }, () => ({
+                    x: Math.random() * this.canvas.width,
+                    y: Math.random() * this.canvas.height,
+                    tx: this.canvas.width / 2,
+                    ty: this.canvas.height / 2,
+                    vx: (Math.random() - 0.5) * 4,
+                    vy: (Math.random() - 0.5) * 4,
+                    size: Math.random() * 2.1 + 1.1,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: Math.random() * 0.65 + 0.35
+                }));
+                this.buildShapeTargets(this.shape);
+            }
+
+            sampleTextPoints(text) {
+                const off = document.createElement('canvas');
+                off.width = this.canvas.width;
+                off.height = this.canvas.height;
+                const octx = off.getContext('2d');
+                const fontSize = Math.min(off.width * 0.145, 118);
+                octx.fillStyle = '#ffffff';
+                octx.font = `700 ${fontSize}px "Space Grotesk", sans-serif`;
+                octx.textAlign = 'center';
+                octx.textBaseline = 'middle';
+                octx.fillText(text, off.width / 2, off.height / 2);
+
+                const data = octx.getImageData(0, 0, off.width, off.height).data;
+                const points = [];
+                const step = Math.max(4, Math.floor(off.width / 150));
+                for (let y = 0; y < off.height; y += step) {
+                    for (let x = 0; x < off.width; x += step) {
+                        if (data[(y * off.width + x) * 4 + 3] > 128) {
+                            points.push({ x, y });
+                        }
+                    }
+                }
+                return points;
+            }
+
+            buildShapeTargets(shape) {
+                this.shape = shape;
+                const w = this.canvas.width;
+                const h = this.canvas.height;
+                const cx = w / 2;
+                const cy = h / 2;
+                const scale = Math.min(w, h) * 0.36;
+
+                if (shape === 'text') {
+                    const pts = this.sampleTextPoints('Arnabclips');
+                    if (pts.length > 0) {
+                        this.particles.forEach((p, i) => {
+                            const pt = pts[(i * 7) % pts.length];
+                            p.tx = pt.x;
+                            p.ty = pt.y;
+                        });
+                        return;
+                    }
+                }
+
+                this.particles.forEach((p, i) => {
+                    const t = (i / this.particles.length) * Math.PI * 2;
+                    if (shape === 'play') {
+                        const targetCy = (this.canvas.id === 'hero-swarm-canvas' && w < 768) ? h * 0.30 : cy;
+                        if (i < this.particles.length * 0.55) {
+                            const r = scale * (0.95 + (Math.random() - 0.5) * 0.1);
+                            p.tx = cx + Math.cos(t * 1.8) * r;
+                            p.ty = targetCy + Math.sin(t * 1.8) * r;
+                        } else {
+                            const tri = [
+                                { x: cx - scale * 0.28, y: targetCy - scale * 0.42 },
+                                { x: cx + scale * 0.46, y: targetCy },
+                                { x: cx - scale * 0.28, y: targetCy + scale * 0.42 }
+                            ];
+                            const edge = i % 3;
+                            const u = Math.random();
+                            const a = tri[edge];
+                            const b = tri[(edge + 1) % 3];
+                            p.tx = a.x + (b.x - a.x) * u;
+                            p.ty = a.y + (b.y - a.y) * u;
+                        }
+                    } else if (shape === 'frame') {
+                        const fw = scale * 1.55;
+                        const fh = scale * 0.86;
+                        const side = i % 4;
+                        const u = Math.random();
+                        if (side === 0) { p.tx = cx - fw + u * fw * 2; p.ty = cy - fh; }
+                        else if (side === 1) { p.tx = cx - fw + u * fw * 2; p.ty = cy + fh; }
+                        else if (side === 2) { p.tx = cx - fw; p.ty = cy - fh + u * fh * 2; }
+                        else { p.tx = cx + fw; p.ty = cy - fh + u * fh * 2; }
+                    } else if (shape === 'wave') {
+                        const xPos = (i / this.particles.length) * (w * 0.82) + w * 0.09;
+                        p.tx = xPos;
+                        p.ty = cy + Math.sin(i * 0.16) * scale * 0.58 + (Math.random() - 0.5) * 10;
+                    } else if (shape === 'sphere3d') {
+                        // 3D Fibonacci Sphere coordinates
+                        const phi = Math.acos(1 - 2 * (i + 0.5) / this.particles.length);
+                        const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+                        const r = scale * 0.92;
+                        p.bx = r * Math.sin(phi) * Math.cos(theta);
+                        p.by = r * Math.sin(phi) * Math.sin(theta);
+                        p.bz = r * Math.cos(phi);
+                        p.tx = cx + p.bx;
+                        p.ty = cy + p.by;
+                    }
+                });
+            }
+
+            scatter() {
+                this.particles.forEach(p => {
+                    p.vx += (Math.random() - 0.5) * 46;
+                    p.vy += (Math.random() - 0.5) * 46;
+                });
+            }
+
+            step() {
+                const ctx = this.ctx;
+                ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                const now = performance.now() * 0.001;
+                const cx = this.canvas.width / 2;
+                const cy = this.canvas.height / 2;
+                const isHero = this.canvas.id === 'hero-swarm-canvas';
+
+                for (let i = 0; i < this.particles.length; i++) {
+                    const p = this.particles[i];
+                    let targetX = p.tx;
+                    let targetY = p.ty;
+                    let depthScale = 1;
+
+                    // Gentle continuous cinematic motion for the hero background swarm
+                    if (isHero && this.shape !== 'sphere3d') {
+                        targetX += Math.sin(now * 1.1 + i * 0.25) * 14;
+                        targetY += Math.cos(now * 0.9 + i * 0.2) * 14;
+                    }
+
+                    if (this.shape === 'sphere3d' && p.bx !== undefined) {
+                        const rotY = now * 0.8;
+                        const rotX = now * 0.35;
+                        const x1 = p.bx * Math.cos(rotY) - p.bz * Math.sin(rotY);
+                        const z1 = p.bx * Math.sin(rotY) + p.bz * Math.cos(rotY);
+                        const y2 = p.by * Math.cos(rotX) - z1 * Math.sin(rotX);
+                        const z2 = p.by * Math.sin(rotX) + z1 * Math.cos(rotX);
+                        const fov = 420;
+                        depthScale = fov / (fov + z2 + 220);
+                        targetX = cx + x1 * depthScale;
+                        targetY = cy + y2 * depthScale;
+                    }
+
+                    p.vx += (targetX - p.x) * 0.055;
+                    p.vy += (targetY - p.y) * 0.055;
+
+                    if (this.mouse.x !== null && this.mouse.y !== null) {
+                        const mdx = p.x - this.mouse.x;
+                        const mdy = p.y - this.mouse.y;
+                        const dist = Math.sqrt(mdx * mdx + mdy * mdy);
+                        if (dist < this.mouse.radius && dist > 0) {
+                            const force = (this.mouse.radius - dist) / this.mouse.radius;
+                            p.vx += (mdx / dist) * force * 7;
+                            p.vy += (mdy / dist) * force * 7;
+                        }
+                    }
+
+                    p.vx *= 0.84;
+                    p.vy *= 0.84;
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    // Connect nearby hero particles with subtle glowing lines
+                    if (isHero) {
+                        for (let j = i + 1; j < this.particles.length; j += 2) {
+                            const p2 = this.particles[j];
+                            const dx = p.x - p2.x;
+                            const dy = p.y - p2.y;
+                            const d = Math.sqrt(dx * dx + dy * dy);
+                            if (d < 85) {
+                                ctx.beginPath();
+                                ctx.moveTo(p.x, p.y);
+                                ctx.lineTo(p2.x, p2.y);
+                                ctx.strokeStyle = `rgba(0, 242, 254, ${(1 - d / 85) * 0.22})`;
+                                ctx.lineWidth = 0.8;
+                                ctx.stroke();
+                            }
+                        }
+                    }
+
+                    ctx.beginPath();
+                    const drawSize = p.size * (isHero ? 1.4 : 1) * (this.shape === 'sphere3d' ? Math.max(0.65, depthScale * 1.35) : 1);
+                    ctx.arc(p.x, p.y, drawSize, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.globalAlpha = isHero ? Math.min(1, p.alpha + 0.25) : p.alpha;
+                    ctx.shadowBlur = isHero ? 14 : 9;
+                    ctx.shadowColor = p.color;
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                    ctx.globalAlpha = 1;
+                }
+            }
+        }
+
+        let heroSwarm, studioSwarm;
+        let activeShape = 'text';
+
+        function setSwarmShape(shape) {
+            activeShape = shape;
+            const labels = {
+                play: 'PLAY EMBLEM',
+                text: 'ARNABCLIPS',
+                frame: 'CINEMA FRAME',
+                wave: 'AUDIO WAVE',
+                sphere3d: '3D SPHERE'
+            };
+            document.getElementById('swarm-mode-label').innerText = labels[shape] || shape.toUpperCase();
+
+            document.querySelectorAll('.swarm-ctrl-btn').forEach(btn => {
+                btn.classList.remove('text-cyan-300', 'border-cyan-400/60', 'bg-white/10');
+                btn.classList.add('text-slate-200');
+                if (btn.getAttribute('onclick').includes(`'${shape}'`)) {
+                    btn.classList.add('text-cyan-300', 'border-cyan-400/60', 'bg-white/10');
+                    btn.classList.remove('text-slate-200');
+                }
+            });
+
+            if (studioSwarm) {
+                studioSwarm.scatter();
+                setTimeout(() => studioSwarm.buildShapeTargets(shape), 220);
+            }
+            if (heroSwarm) {
+                heroSwarm.buildShapeTargets(shape === 'text' ? 'play' : shape);
+            }
+            showToast(`Swarm morphed into ${labels[shape]}`);
+        }
+
+        function scatterAllSwarms() {
+            if (studioSwarm) studioSwarm.scatter();
+            if (heroSwarm) heroSwarm.scatter();
+            showToast('Swarm scattered!');
+        }
+
+        function rebuildCurrentSwarm() {
+            if (studioSwarm) {
+                studioSwarm.scatter();
+                setTimeout(() => studioSwarm.buildShapeTargets(activeShape), 200);
+            }
+            if (heroSwarm) {
+                heroSwarm.scatter();
+                setTimeout(() => heroSwarm.buildShapeTargets(heroSwarm.shape), 200);
+            }
+            showToast('Swarm rebuilding...');
+        }
+
+        function animateAll() {
+            if (heroSwarm) heroSwarm.step();
+            if (studioSwarm) studioSwarm.step();
+            requestAnimationFrame(animateAll);
+        }
+
+        /* =========================================================
+           5. SUPABASE LIVE REVIEWS & RATINGS
+        ========================================================= */
+        const SUPABASE_URL = 'https://zfdihrdttnyjzxqutfkq.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_KGC_eIsEkrQh2RtsdqjBqA_XBF9LYd0';
+        const supabaseReady = SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase;
+        const sb = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+        const defaultReviews = [
+            { name: 'Rahul Das', role: 'Content Creator · 120K+', rating: 5, comment: 'Arnab completely transformed my Instagram Reels. The pacing, sound design, and color grading doubled my average views within a month!' },
+            { name: 'Soham Mukherjee', role: 'YouTuber & Filmmaker', rating: 5, comment: 'Super fast delivery and amazing attention to detail. My YouTube documentary retention shot up after Arnabclips handled the edit.' },
+            { name: 'Priya Sen', role: 'Music Artist & Brand Manager', rating: 5, comment: 'Very professional to work with. His DaVinci Resolve color grading gave our music video a true cinematic look. Highly recommended!' }
+        ];
+
+        function renderReviews(list) {
+            const grid = document.getElementById('reviews-grid');
+            if (!grid) return;
+            grid.innerHTML = list.map(r => {
+                const initials = (r.name || 'C').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+                const stars = Array.from({ length: 5 }, (_, i) =>
+                    `<i class="${i < r.rating ? 'fa-solid' : 'fa-regular'} fa-star"></i>`
+                ).join('');
+                return `
+                    <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-1 text-amber-400 text-xs mb-4">${stars}</div>
+                            <p class="text-slate-200 text-sm leading-relaxed mb-6">"${r.comment}"</p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400 to-violet-500 flex items-center justify-center font-bold text-xs text-white">${initials}</div>
+                            <div>
+                                <div class="text-sm font-semibold text-white">${r.name}</div>
+                                <div class="text-xs text-slate-400">${r.role || 'Verified Client'}</div>
+                            </div>
+                        </div>
+                    </div>`;
+            }).join('');
+            attachSpotlightEffect();
+        }
+
+        async function loadReviews() {
+            if (sb) {
+                const { data, error } = await sb.from('reviews').select('*').order('created_at', { ascending: false }).limit(9);
+                if (!error && data && data.length > 0) {
+                    renderReviews(data);
+                    return;
+                }
+            }
+            const saved = JSON.parse(localStorage.getItem('arnabclips_reviews') || 'null');
+            renderReviews(saved && saved.length ? saved : defaultReviews);
+        }
+
+        let selectedRating = 5;
+        document.querySelectorAll('#star-picker i').forEach(star => {
+            star.addEventListener('click', () => {
+                selectedRating = parseInt(star.dataset.star, 10);
+                document.getElementById('star-label').innerText = `${selectedRating}/5`;
+                document.querySelectorAll('#star-picker i').forEach(s => {
+                    s.className = parseInt(s.dataset.star, 10) <= selectedRating ? 'fa-solid fa-star' : 'fa-regular fa-star';
+                });
+            });
+        });
+
+        document.getElementById('review-form').addEventListener('submit', async e => {
+            e.preventDefault();
+            const newRev = {
+                name: document.getElementById('rev-name').value.trim(),
+                role: document.getElementById('rev-role').value.trim() || 'Verified Client',
+                rating: selectedRating,
+                comment: document.getElementById('rev-comment').value.trim()
+            };
+
+            if (sb) {
+                const { error } = await sb.from('reviews').insert([newRev]);
+                if (error) {
+                    showToast('Could not save to Supabase: ' + error.message);
+                    return;
+                }
+                showToast('Thanks! Your review is live on Supabase.');
+                await loadReviews();
+            } else {
+                const existing = JSON.parse(localStorage.getItem('arnabclips_reviews') || 'null') || [...defaultReviews];
+                existing.unshift(newRev);
+                localStorage.setItem('arnabclips_reviews', JSON.stringify(existing));
+                renderReviews(existing);
+                showToast('Review added! Connect Supabase keys to sync globally.');
+            }
+            e.target.reset();
+            selectedRating = 5;
+            document.getElementById('star-label').innerText = '5/5';
+            document.querySelectorAll('#star-picker i').forEach(s => s.className = 'fa-solid fa-star');
+        });
+
+        window.addEventListener('resize', () => {
+            if (heroSwarm) heroSwarm.resize();
+            if (studioSwarm) studioSwarm.resize();
+        });
+
+        window.onload = function () {
+            renderProjects('all');
+            loadReviews();
+            attachSpotlightEffect();
+            const isMobile = window.innerWidth < 768;
+            heroSwarm = new SwarmEngine('hero-swarm-canvas', isMobile ? 160 : 240, 'play');
+            studioSwarm = new SwarmEngine('studio-swarm-canvas', isMobile ? 240 : 420, 'text');
+            animateAll();
+        };
+    </script>
 </body>
 </html>
